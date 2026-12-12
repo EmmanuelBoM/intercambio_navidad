@@ -325,7 +325,7 @@
       border: 2px dashed var(--primary);
       border-radius: 18px;
       padding: 26px 18px;
-      margin: 16px 0 22px;
+      margin: 16px 0 18px;
     }
 
     .reveal-label {
@@ -347,15 +347,19 @@
       padding: 10px 14px;
       font-size: 0.9rem;
       color: var(--text);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       text-align: center;
     }
 
-    .footer-link {
+    .family-message {
+      background: #fff9f2;
+      border: 1px solid #f3dfc8;
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 0.95rem;
+      color: var(--text);
       text-align: center;
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
+      line-height: 1.6;
     }
 
     .text-btn {
@@ -394,7 +398,7 @@
             type="text"
             id="event-title"
             maxlength="80"
-            placeholder="Ej. Navidad Familia 2026 • Presupuesto $300"
+            placeholder="Ej. Navidad Familia 2026"
           />
         </div>
 
@@ -465,7 +469,7 @@
         <span class="badge">🎁 Amigo Secreto</span>
         <h1 id="view-title">Intercambio de Regalos</h1>
         <p class="subtitle" id="view-subtitle">
-          ¿Quién eres? Selecciona tu nombre para descubrir a quién le toca regalo.
+          ¿Quién eres? Selecciona tu nombre para descubrir a quién te toca darle regalo
         </p>
       </header>
 
@@ -495,22 +499,16 @@
           <div class="reveal-name" id="receiver-name"></div>
         </div>
         <div id="reveal-note" class="event-note hidden"></div>
-        <button type="button" id="hide-result-btn" class="btn-secondary" style="width: 100%;">
-          🙈 Ocultar resultado y regresar
-        </button>
+        <div class="family-message">
+          Este año nuestro intercambio no tiene presupuesto fijo: el mejor regalo no se mide por su precio, sino por el cariño con el que se elige. Lo más importante es compartir un detalle con significado y disfrutar juntos en familia.
+        </div>
       </div>
 
       <div id="invalid-link" class="confirm-box hidden">
         <h2>Enlace inválido o incompleto</h2>
-        <p class="subtitle" style="margin-bottom: 18px;">
+        <p class="subtitle">
           Parece que el enlace está dañado o le faltan caracteres. Pide al organizador que lo envíe de nuevo.
         </p>
-      </div>
-
-      <div class="footer-link">
-        <button type="button" id="new-exchange-btn" class="text-btn">
-          Crear un nuevo intercambio
-        </button>
       </div>
     </section>
   </main>
@@ -556,9 +554,7 @@
       const giverNameEl = document.getElementById("giver-name");
       const receiverNameEl = document.getElementById("receiver-name");
       const revealNoteEl = document.getElementById("reveal-note");
-      const hideResultBtn = document.getElementById("hide-result-btn");
       const invalidLinkEl = document.getElementById("invalid-link");
-      const newExchangeBtn = document.getElementById("new-exchange-btn");
 
       // Utilidades criptográficas y de cifrado ligero en URL
       function cryptoRandomInt(max) {
@@ -872,15 +868,6 @@
         }
 
         showParticipantStep("reveal");
-      });
-
-      hideResultBtn.addEventListener("click", () => {
-        selectedIndex = null;
-        showParticipantStep("select");
-      });
-
-      newExchangeBtn.addEventListener("click", () => {
-        window.location.hash = "";
       });
 
       // Enrutador por hash (#s=...)
